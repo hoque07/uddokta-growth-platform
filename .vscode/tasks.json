@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install dependencies",
+      "type": "shell",
+      "command": "npm.cmd ci",
+      "problemMatcher": []
+    },
+    {
+      "label": "Start development site",
+      "type": "shell",
+      "command": "npm.cmd run dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "next",
+        "pattern": { "regexp": ".*" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*Starting.*",
+          "endsPattern": ".*Ready in.*"
+        }
+      }
+    },
+    {
+      "label": "Verify project",
+      "type": "shell",
+      "command": "npm.cmd run typecheck && npm.cmd run lint && npm.cmd run build",
+      "problemMatcher": ["$tsc", "$eslint-stylish"]
+    }
+  ]
+}

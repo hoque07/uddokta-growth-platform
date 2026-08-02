@@ -1,6 +1,6 @@
 export type Locale = "en" | "bn";
 
-export const routes = ["", "/programs/accelerator", "/programs/incubator", "/applications", "/events", "/events/all", "/alumni", "/mentors", "/partners", "/faq", "/blog", "/master-classes", "/about", "/contact", "/login", "/signup", "/forgot-password", "/dashboard", "/admin", "/privacy", "/terms"];
+export const routes = ["", "/programs/accelerator", "/programs/incubator", "/applications", "/apply/cohort-06", "/events", "/events/all", "/events/founder-finance-lab", "/alumni", "/mentors", "/mentors/nadia-rahman", "/partners", "/faq", "/blog", "/blog/growth-is-not-the-same-as-progress", "/master-classes", "/about", "/contact", "/login", "/signup", "/forgot-password", "/dashboard", "/admin", "/privacy", "/terms"];
 export const routeKeys = new Set(routes.map((r) => r || "/"));
 
 export const copy = {

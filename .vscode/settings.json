@@ -1,0 +1,12 @@
+{
+  "editor.formatOnSave": true,
+  "eslint.useFlatConfig": true,
+  "npm.packageManager": "npm",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "terminal.integrated.env.windows": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NPM_CONFIG_CACHE": "D:\\.npm-cache\\uddokta-growth-platform",
+    "TEMP": "D:\\.build-temp\\uddokta-growth-platform",
+    "TMP": "D:\\.build-temp\\uddokta-growth-platform"
+  }
+}

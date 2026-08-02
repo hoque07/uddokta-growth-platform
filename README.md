@@ -1,172 +1,129 @@
 # Uddokta Growth Platform
 
-A complete, original bilingual entrepreneurship platform inspired by the product architecture of modern accelerator websites. It includes public marketing pages, programs, cohort applications, events, alumni, mentors, partners, FAQ, stories, protected-learning previews, a multi-step application experience, applicant dashboard, admin CMS preview, API routes and a production-ready Supabase schema.
+[![Live site](https://img.shields.io/badge/live-GitHub%20Pages-1f7a5c?style=for-the-badge&logo=github)](https://hoque07.github.io/uddokta-growth-platform/)
+[![CI](https://img.shields.io/github/actions/workflow/status/hoque07/uddokta-growth-platform/ci.yml?branch=main&label=CI&style=for-the-badge)](https://github.com/hoque07/uddokta-growth-platform/actions/workflows/ci.yml)
+[![Deploy](https://img.shields.io/github/actions/workflow/status/hoque07/uddokta-growth-platform/deploy-pages.yml?branch=main&label=Pages&style=for-the-badge)](https://github.com/hoque07/uddokta-growth-platform/actions/workflows/deploy-pages.yml)
 
-This repository does **not** copy the referenced organization's logo, private data, API, contact details or long-form content. Replace the demonstration brand, copy, people, imagery and contact information before production use.
+A polished bilingual entrepreneurship platform for founder programs, applications, events, mentorship, alumni stories, and learning resources. The project pairs a modern responsive interface with a production-oriented Supabase schema and a fully automated GitHub Pages demo deployment.
 
-## What is included
+**[Explore the live demo](https://hoque07.github.io/uddokta-growth-platform/)** · **[Report an issue](https://github.com/hoque07/uddokta-growth-platform/issues)**
 
-- Responsive homepage with program cards, impact, mentors, events, alumni story and application CTA
-- English and Bangla route support (`/` and `/bn`)
-- Accelerator and Incubator pages
-- Applications directory with active/upcoming cohort states
-- Events directory and event detail
-- Alumni directory and mentor directory/profile
-- Partner directory, searchable FAQ and blog/article pages
-- Login, signup and password-reset screens
-- 12-step autosaving application wizard
-- Applicant dashboard with draft/submitted state
-- Admin CMS dashboard preview
-- Newsletter and contact API validation with Zod
-- Sitemap, robots file, metadata, accessibility and responsive navigation
-- Supabase PostgreSQL migration, Row Level Security policies and starter seed data
-- GitHub Actions CI and Vercel-ready setup
+## Highlights
 
-## Demo behavior versus production behavior
+- English and Bangla experiences across more than 50 pre-rendered pages
+- Responsive founder-focused design with accessible navigation and keyboard support
+- Accelerator, incubator, cohort, events, alumni, mentors, partners, FAQ, and stories
+- Twelve-step application flow with browser-based draft and submission demos
+- Applicant dashboard and admin CMS preview
+- Supabase PostgreSQL migration, Row Level Security policies, and seed data
+- Automated type-checking, linting, builds, dependency updates, and GitHub Pages deployment
+- Zero known npm audit vulnerabilities at the time of publication
 
-The ZIP runs immediately without credentials. Demo sign-in, application drafts and submission status use browser storage so you can test the complete interface locally.
+## Technology
 
-For production, connect Supabase and replace the demo browser-storage handlers with Supabase Auth and database calls. The schema already includes profiles, roles, programs, translations, cohorts, applications, answers, documents, status history, mentors, partners, alumni, events, blogs, FAQs, master classes, lesson progress, newsletter subscribers, media, settings, navigation, testimonials, notifications and audit logs.
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 App Router |
+| UI | React 19, TypeScript, CSS, Lucide icons |
+| Data blueprint | Supabase/PostgreSQL migration and seed data |
+| Quality | ESLint, TypeScript, GitHub Actions, Dependabot |
+| Demo hosting | GitHub Pages static export |
 
-## Prerequisites
+## Open locally on `D:` with VS Code
 
-- Node.js 22 LTS or newer
-- npm 10 or newer
-- VS Code
-- Git
-- A Supabase account for production authentication/database/storage
-- A Vercel account for deployment
+The project is designed to keep its working copy, dependencies, npm cache, and build output on `D:`.
 
-## Run in VS Code
+1. Open `D:\uddokta-growth-platform` in VS Code.
+2. Accept the recommended extensions if prompted.
+3. Choose **Terminal → Run Task → Install dependencies** once.
+4. Choose **Terminal → Run Task → Start development site**.
+5. Visit [http://localhost:3000](http://localhost:3000).
 
-1. Extract the ZIP.
-2. Open VS Code.
-3. Choose **File → Open Folder** and select `uddokta-growth-platform`.
-4. Open **Terminal → New Terminal**.
-5. Run:
+Or use the integrated terminal:
 
-```bash
-npm install
-npm run dev
+```powershell
+cd D:\uddokta-growth-platform
+npm.cmd ci
+npm.cmd run dev
 ```
 
-6. Open `http://localhost:3000`.
+The included Windows workspace settings direct npm cache and temporary build storage to `D:\.npm-cache` and `D:\.build-temp`. `node_modules`, `.next`, and `out` remain inside the project on `D:`.
 
-Useful checks:
+## Verification
 
-```bash
-npm run typecheck
-npm run lint
-npm run build
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run build
 ```
+
+To reproduce the GitHub Pages export locally:
+
+```powershell
+$env:GITHUB_PAGES="true"
+$env:GITHUB_REPOSITORY="hoque07/uddokta-growth-platform"
+$env:NEXT_PUBLIC_SITE_URL="https://hoque07.github.io/uddokta-growth-platform"
+npm.cmd run build
+```
+
+The static site is written to `out/`.
 
 ## Main routes
 
 | Area | Route |
 |---|---|
-| Homepage | `/` and `/bn` |
+| Home | `/` and `/bn` |
 | Programs | `/programs/accelerator`, `/programs/incubator` |
 | Applications | `/applications`, `/apply/cohort-06` |
-| Community | `/events`, `/events/all`, `/alumni`, `/mentors`, `/partners` |
+| Community | `/events`, `/alumni`, `/mentors`, `/partners` |
 | Resources | `/faq`, `/blog`, `/master-classes` |
 | Organization | `/about`, `/contact`, `/privacy`, `/terms` |
 | Accounts | `/login`, `/signup`, `/forgot-password`, `/dashboard` |
 | CMS preview | `/admin` |
 
-Prefix any route with `/bn` to use the Bangla navigation and homepage copy, for example `/bn/programs/accelerator`.
+Prefix a route with `/bn` for its Bangla experience, such as `/bn/programs/accelerator`.
 
-## Supabase setup
+## GitHub Pages deployment
+
+Every push to `main` runs two workflows:
+
+1. **CI** installs locked dependencies and checks types, lint, and the standard build.
+2. **Deploy GitHub Pages** repeats the quality checks, creates a repository-aware static export, uploads the `out/` artifact, and deploys it to Pages.
+
+The Pages build automatically sets the repository base path, disables server-only image optimization, and generates every supported route ahead of time.
+
+## Demo and production behavior
+
+The hosted Pages site is a safe public demo. Sign-in, application drafts, and submission state use browser storage. Contact and newsletter forms show a confirmation but do not transmit or retain personal information.
+
+For production data and identity:
 
 1. Create a Supabase project.
-2. Open **SQL Editor**.
-3. Run `supabase/migrations/001_initial_schema.sql`.
-4. Run `supabase/seed.sql`.
-5. In **Storage**, create private buckets named `application-documents` and `master-class-videos`, plus a public `site-media` bucket.
-6. In **Authentication → URL Configuration**, add your local and production callback URLs.
-7. Copy `.env.example` to `.env.local` and fill in your project values.
-8. Create server and browser Supabase clients with `@supabase/ssr`, then replace the clearly labelled demo handlers in `components/SiteShell.tsx`.
+2. Run `supabase/migrations/001_initial_schema.sql`, then `supabase/seed.sql`.
+3. Create private `application-documents` and `master-class-videos` buckets and a public `site-media` bucket.
+4. Configure authentication redirect URLs and providers.
+5. Add server and browser clients with `@supabase/ssr`.
+6. Replace the browser-storage demo handlers with authenticated database operations.
+7. Deploy to a server-capable Next.js host rather than GitHub Pages.
 
-Never place `SUPABASE_SERVICE_ROLE_KEY` in client-side code or expose it through a `NEXT_PUBLIC_` variable.
+Never expose `SUPABASE_SERVICE_ROLE_KEY` through a `NEXT_PUBLIC_` variable or client-side code.
 
-## Google OAuth
-
-1. Create an OAuth 2.0 web application in Google Cloud Console.
-2. Add the Supabase callback shown in **Authentication → Providers → Google**.
-3. Add the client ID and secret in Supabase.
-4. Enable Google and test both local and production callback routes.
-
-## Create the first admin
-
-After the user signs up, run this in the Supabase SQL editor, replacing the email:
-
-```sql
-update public.profiles
-set role = 'super_admin'
-where id = (select id from auth.users where email = 'your-email@example.com');
-```
-
-Do not expose a public “make admin” function.
-
-## GitHub push from VS Code
-
-Create an empty GitHub repository, then run in the VS Code terminal:
-
-```bash
-git init
-git add .
-git commit -m "feat: launch bilingual founder platform"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
-
-If Git asks you to authenticate, use GitHub's browser sign-in or a personal access token. Do not paste a GitHub account password into the terminal.
-
-## Vercel deployment
-
-1. Push the repository to GitHub.
-2. In Vercel, choose **Add New → Project** and import it.
-3. Keep the detected Next.js settings.
-4. Add the values from `.env.example` under **Settings → Environment Variables**.
-5. Deploy.
-6. Add the final domain to Supabase Auth redirect URLs.
-7. Update `NEXT_PUBLIC_SITE_URL` and redeploy.
-
-GitHub Pages is not suitable for the production version because authentication, server routes and database access require a server-capable platform.
-
-## Content and branding
-
-- Main demonstration content lives in `lib/content.ts`.
-- Global branding and layout are in `app/globals.css`.
-- The unified route renderer and interactive flows are in `components/SiteShell.tsx`.
-- Replace all placeholder social links, email, address, partner names, mentor profiles and image URLs before launch.
-- For a production CMS, connect the admin forms to the supplied database tables and enforce role checks on the server.
-
-## Security checklist before launch
-
-- Replace demo auth and local-storage application persistence
-- Verify all Row Level Security policies with applicant and staff test accounts
-- Add private Storage policies for documents and lessons
-- Add rate limiting and CAPTCHA to public forms
-- Configure transactional email through Resend or a similar provider
-- Sanitize CMS rich text before rendering
-- Review privacy and terms pages with qualified counsel
-- Use signed, short-lived URLs for protected documents and videos
-- Add audit entries for every administrator mutation
-
-## Known limitations
-
-- This ZIP is a high-fidelity, fully navigable product build with demo-mode interactions. Real user accounts, outgoing email, protected uploads, CMS writes and reviewer workflows require your Supabase and email credentials.
-- Bangla localization covers global navigation and the primary homepage voice. The data structure and routing support the full locale, but remaining demonstration page copy should be translated in the CMS before production.
-- Demonstration photos load from Unsplash. Download appropriately licensed final media into `public/` for a self-hosted production release.
-
-## Suggested first production commits
+## Project map
 
 ```text
-feat: connect Supabase authentication
-feat: persist application drafts and uploads
-feat: connect public content to CMS tables
-feat: add reviewer workflow and audit log
-feat: complete Bangla content migration
-test: cover critical applicant and admin journeys
+app/                       Routes, metadata, sitemap, and global styles
+components/SiteShell.tsx   Shared interface and interactive demo flows
+lib/content.ts             Navigation, content, programs, mentors, and events
+public/                    Static and social-preview assets
+supabase/                  Database migration and starter seed data
+.github/workflows/         CI and GitHub Pages automation
+.vscode/                   One-click local development tasks
 ```
+
+## Content notice
+
+This repository contains original demonstration branding, copy, names, and data. Replace placeholder contact details, social links, people, dates, and imagery before using the platform for a real organization. Review third-party image licenses before moving from demonstration to production.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and [SECURITY.md](SECURITY.md) for responsible vulnerability reporting. Please keep secrets, personal applicant data, and private documents out of commits and issues.
